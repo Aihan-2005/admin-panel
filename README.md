@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dadyar administration panel
 
-## Getting Started
+A Persian-language Next.js interface for platform administrators. It brings lawyer and client accounts, cases, payments, subscription plans, FAQs and support tickets into one workspace. The panel uses the Dadyar backend for authentication and administrative actions.
 
-First, run the development server:
+## Connect to a local API
 
-```bash
+1. Start the [Dadyar backend](https://github.com/Aihan-2005/dadyarBack) and allow the frontend origin in its CORS configuration.
+2. Create `.env.local` in this repository with `NEXT_PUBLIC_API_BASE_URL=http://localhost:5000/api/v1` if the API runs on its default port.
+3. Install and launch the frontend:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000/login` with an administrator account. The auth service checks for the `ADMIN` role. The API client keeps the access token in memory and handles session refresh. The base URL is required for API calls.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Find an admin workflow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Area | Pages |
+| --- | --- |
+| Account management | [Lawyers](app/lawyers), [clients](app/clients) and [client–lawyer records](app/client-lawyers) |
+| Billing | [Subscription plans](app/subscription-plans), [payments](app/payments) and [sold accounts](app/sold-accounts) |
+| Support | [Tickets](app/tickets) and [FAQs](app/faq) |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Endpoint definitions](lib/api/endpoints.ts) map these workflows to the backend. [Services](services) translate API responses into the shapes used by the screens.
